@@ -1,4 +1,8 @@
 
+<?php
+require_once __DIR__ . '/config/database.php';
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,11 +13,11 @@
 <body>
 
     <h1>Welcome to BloodConnect</h1>
+
     <p>Connecting Blood Donors. Saving Lives.</p>
 
-    <?php
-        echo "BloodConnect is working successfully!";
-    ?>
+    <p>Database connected successfully!</p>
 
 </body>
 </html>
+
