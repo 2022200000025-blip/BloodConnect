@@ -1,7 +1,148 @@
 
+
 <?php
+
+session_start();
+
+require_once __DIR__ . '/config/database.php';
+
+$error = "";
+$success = $_SESSION['registration_success'] ?? "";
+unset($_SESSION['registration_success']);
+
+if (empty($_SESSION['register_token'])) {
+    $_SESSION['register_token'] = bin2hex(random_bytes(32));
+}
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $name = trim($_POST['name'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $phone = trim($_POST['phone'] ?? '');
+    $blood_group = $_POST['blood_group'] ?? '';
+    $location = trim($_POST['location'] ?? '');
+    $password = $_POST['password'] ?? '';
+    $confirm_password = $_POST['confirm_password'] ?? '';
+
+    $is_donor = isset($_POST['is_donor']) ? 1 : 0;
+
+    $bloodGroups = [
+        'A+', 'A-', 'B+', 'B-',
+        'AB+', 'AB-', 'O+', 'O-'
+    ];
+
+    if (!hash_equals(
+        $_SESSION['register_token'],
+        $_POST['csrf_token'] ?? ''
+    )) {
+
+        $error = "Invalid request. Please try again.";
+
+    } elseif (
+        $name === '' || $email === '' ||
+        $phone === '' || $location === '' ||
+        $blood_group === '' || $password === ''
+    ) {
+
+        $error = "Please fill in all required fields.";
+
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+
+        $error = "Please enter a valid email address.";
+
+    } elseif (
+        strlen($name) > 100 ||
+        strlen($email) > 150 ||
+        strlen($location) > 150
+    ) {
+
+        $error = "One or more fields are too long.";
+
+    } elseif (!preg_match('/^[0-9+() -]{7,20}$/', $phone)) {
+
+        $error = "Please enter a valid phone number.";
+
+    } elseif (!in_array($blood_group, $bloodGroups, true)) {
+
+        $error = "Please select a valid blood group.";
+
+    } elseif (strlen($password) < 8 || strlen($password) > 72) {
+
+        $error = "Password must be between 8 and 72 bytes.";
+
+    } elseif ($password !== $confirm_password) {
+
+        $error = "Passwords do not match.";
+
+    } else {
+
+        try {
+
+            $stmt = $conn->prepare(
+                "SELECT id FROM users WHERE email = ?"
+            );
+
+            $stmt->execute([$email]);
+
+            if ($stmt->fetch()) {
+
+                $error = "This email is already registered.";
+
+            } else {
+
+                $hashedPassword = password_hash(
+                    $password,
+                    PASSWORD_DEFAULT
+                );
+
+                $stmt = $conn->prepare(
+                    "INSERT INTO users
+                    (name, email, password, phone,
+                    blood_group, location, is_donor,
+                    availability)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+                );
+
+                $stmt->execute([
+                    $name,
+                    $email,
+                    $hashedPassword,
+                    $phone,
+                    $blood_group,
+                    $location,
+                    $is_donor,
+                    0
+                ]);
+
+                $_SESSION['registration_success'] =
+                    "Registration successful! You can now log in.";
+
+                unset($_SESSION['register_token']);
+
+                header("Location: register.php");
+                exit;
+
+            }
+
+        } catch (PDOException $e) {
+
+            if ($e->getCode() === '23000') {
+                $error = "This email is already registered.";
+            } else {
+                error_log($e->getMessage());
+                $error = "Registration failed. Please try again.";
+            }
+
+        }
+
+    }
+
+}
+
 include __DIR__ . '/includes/header.php';
+
 ?>
+
 
 <main>
 
@@ -15,8 +156,27 @@ include __DIR__ . '/includes/header.php';
                 Join our life-saving community.
             </p>
 
-            <form method="POST" action="register.php">
+<?php if (!empty($error)): ?>
 
+    <div class="error-message">
+        <?php echo htmlspecialchars($error); ?>
+    </div>
+
+<?php endif; ?>
+
+<?php if (!empty($success)): ?>
+
+    <div class="success-message">
+        <?php echo htmlspecialchars($success); ?>
+    </div>
+
+<?php endif; ?>
+
+            <form method="POST" action="register.php">
+<input type="hidden" name="csrf_token"
+       value="<?php echo htmlspecialchars(
+           $_SESSION['register_token']
+       ); ?>">
                 <div class="form-group">
                     <label for="name">Full Name</label>
                     <input type="text" id="name"
