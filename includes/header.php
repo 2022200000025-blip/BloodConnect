@@ -24,6 +24,7 @@
             <li><a href="find-donors.php">Find Donors</a></li>
             <li><a href="blood-requests.php">Blood Requests</a></li>
             <li><a href="login.php">Login</a></li>
+            <li><a href="register.php">Register</a></li>
         </ul>
 
         <a href="request-blood.php" class="btn-primary">
