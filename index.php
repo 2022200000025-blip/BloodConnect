@@ -58,6 +58,48 @@ include __DIR__ . '/includes/header.php';
 
     </section>
 
+<!-- Blood Group Section -->
+
+<section class="blood-groups">
+
+    <div class="section-heading">
+
+        <h2>Find Your Blood Group</h2>
+
+        <p>
+            Search for blood donors by blood group.
+        </p>
+
+    </div>
+
+    <div class="blood-group-container">
+
+        <?php
+        $bloodGroups = [
+            'A+', 'A-', 'B+', 'B-',
+            'AB+', 'AB-', 'O+', 'O-'
+        ];
+
+        foreach ($bloodGroups as $group) {
+        ?>
+
+            <a class="blood-card"
+               href="find-donors.php?blood_group=<?php echo urlencode($group); ?>">
+
+                <span>🩸</span>
+
+                <h3><?php echo htmlspecialchars($group); ?></h3>
+
+                <p>Find Donors</p>
+
+            </a>
+
+        <?php } ?>
+
+    </div>
+
+</section>
+
 </main>
 
 <?php
