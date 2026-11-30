@@ -323,3 +323,144 @@ main {
 
 }
 
+
+/* Call to Action Section */
+
+.cta-section {
+    background-color: #dc2626;
+    color: #ffffff;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.cta-section h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.cta-section p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+    font-size: 17px;
+}
+
+.btn-white {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #dc2626;
+    padding: 14px 30px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.btn-white:hover {
+    background-color: #fee2e2;
+}
+
+@media (max-width: 768px) {
+
+    .cta-section h2 {
+        font-size: 28px;
+    }
+
+}
+
+/* Registration and Authentication */
+
+.auth-section {
+    background-color: #fff1f2;
+    padding: 60px 20px;
+}
+
+.auth-container {
+    max-width: 500px;
+    margin: auto;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.auth-container h2 {
+    text-align: center;
+    font-size: 30px;
+    color: #111827;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: #6b7280;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #374151;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: #ffffff;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid #dc2626;
+    outline-offset: 1px;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.checkbox-group input {
+    accent-color: #dc2626;
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-btn:hover {
+    background-color: #991b1b;
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 20px;
+    color: #6b7280;
+}
+
+.auth-link a {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .auth-container {
+        padding: 25px;
+    }
+}
