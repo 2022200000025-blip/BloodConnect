@@ -1,23 +1,22 @@
 
 <?php
 require_once __DIR__ . '/config/database.php';
+include __DIR__ . '/includes/header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BloodConnect</title>
-</head>
-<body>
+<main>
 
-    <h1>Welcome to BloodConnect</h1>
+    <section class="welcome-section">
 
-    <p>Connecting Blood Donors. Saving Lives.</p>
+        <h1>Welcome to BloodConnect</h1>
 
-    <p>Database connected successfully!</p>
+        <p>Connecting Blood Donors. Saving Lives.</p>
+
+        <p>Database connected successfully!</p>
+
+    </section>
+
+</main>
 
 </body>
 </html>
-
