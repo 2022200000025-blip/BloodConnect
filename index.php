@@ -18,5 +18,6 @@ include __DIR__ . '/includes/header.php';
 
 </main>
 
-</body>
-</html>
+<?php
+include __DIR__ . '/includes/footer.php';
+?>
