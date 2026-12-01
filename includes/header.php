@@ -1,4 +1,10 @@
+<?php
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,8 +29,25 @@
             <li><a href="about.php">About</a></li>
             <li><a href="find-donors.php">Find Donors</a></li>
             <li><a href="blood-requests.php">Blood Requests</a></li>
-            <li><a href="login.php">Login</a></li>
-            <li><a href="register.php">Register</a></li>
+           
+<?php if (isset($_SESSION['user_id'])): ?>
+
+    <li>
+        <a href="dashboard.php">Dashboard</a>
+    </li>
+
+<?php else: ?>
+
+    <li>
+        <a href="login.php">Login</a>
+    </li>
+
+    <li>
+        <a href="register.php">Register</a>
+    </li>
+
+<?php endif; ?>
+
         </ul>
 
         <a href="request-blood.php" class="btn-primary">
