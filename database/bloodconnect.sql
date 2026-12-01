@@ -41,3 +41,5 @@ CREATE TABLE IF NOT EXISTS blood_requests (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
+ALTER TABLE users
+ADD COLUMN last_donation_date DATE DEFAULT NULL;
