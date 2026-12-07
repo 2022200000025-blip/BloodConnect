@@ -487,3 +487,119 @@ main {
     border: 1px solid #86efac;
     font-size: 14px;
 }
+
+/* Donor Profile Page */
+
+.profile-section {
+    background-color: #f9fafb;
+    padding: 60px 20px;
+}
+
+.profile-container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.profile-header {
+    background-color: #ffffff;
+    text-align: center;
+    padding: 40px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    background-color: #fee2e2;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 45px;
+    margin: 0 auto 15px;
+}
+
+.profile-header h2 {
+    font-size: 28px;
+    color: #111827;
+}
+
+.profile-header p {
+    color: #6b7280;
+}
+
+.profile-blood-group {
+    display: table;
+    background-color: #fee2e2;
+    color: #dc2626;
+    font-size: 28px;
+    font-weight: bold;
+    padding: 8px 25px;
+    border-radius: 8px;
+    margin: 15px auto;
+}
+
+.status-available {
+    display: inline-block;
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.status-unavailable {
+    display: inline-block;
+    background-color: #fee2e2;
+    color: #991b1b;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.profile-details {
+    background-color: #ffffff;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.profile-details h2 {
+    margin-bottom: 25px;
+    color: #111827;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.profile-item label {
+    display: block;
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.profile-item p {
+    font-size: 17px;
+    font-weight: 500;
+    color: #111827;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-details {
+        padding: 25px;
+    }
+
+}
