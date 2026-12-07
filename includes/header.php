@@ -31,10 +31,13 @@ if (session_status() === PHP_SESSION_NONE) {
             <li><a href="blood-requests.php">Blood Requests</a></li>
            
 <?php if (isset($_SESSION['user_id'])): ?>
+<li>
+    <a href="dashboard.php">Dashboard</a>
+</li>
 
     <li>
-        <a href="dashboard.php">Dashboard</a>
-    </li>
+    <a href="profile.php">My Profile</a>
+</li>
 
 <?php else: ?>
 

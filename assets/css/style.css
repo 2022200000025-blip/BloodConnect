@@ -603,3 +603,18 @@ main {
     }
 
 }
+/* Dashboard Action Buttons */
+
+.dashboard-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+.dashboard-actions a {
+    text-decoration: none;
+}

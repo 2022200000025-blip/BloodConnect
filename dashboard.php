@@ -29,6 +29,18 @@ include __DIR__ . '/includes/header.php';
         <p>You have successfully logged in.</p>
 
         <p>Welcome to your BloodConnect dashboard.</p>
+       
+        <div class="dashboard-actions">
+
+    <a href="profile.php" class="btn-primary">
+        View My Profile
+    </a>
+
+    <a href="edit-profile.php" class="btn-primary">
+        Edit Profile
+    </a>
+
+</div>
 
 <form method="POST" action="logout.php"
       style="margin-top: 20px;">
