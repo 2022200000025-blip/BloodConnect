@@ -40,6 +40,133 @@ if (empty($_SESSION['profile_token'])) {
         bin2hex(random_bytes(32));
 }
 
+/* Update Profile Information */
+
+$success = $_SESSION['profile_success'] ?? '';
+unset($_SESSION['profile_success']);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $name = trim($_POST['name'] ?? '');
+    $phone = trim($_POST['phone'] ?? '');
+    $blood_group = $_POST['blood_group'] ?? '';
+    $location = trim($_POST['location'] ?? '');
+
+    $last_donation_date =
+        $_POST['last_donation_date'] ?? '';
+
+    $is_donor = isset($_POST['is_donor']) ? 1 : 0;
+
+    $availability = (
+        $is_donor && isset($_POST['availability'])
+    ) ? 1 : 0;
+
+    $validDate = true;
+
+    if ($last_donation_date !== '') {
+
+        $date = DateTime::createFromFormat(
+            '!Y-m-d',
+            $last_donation_date
+        );
+
+        $validDate = $date &&
+            $date->format('Y-m-d') === $last_donation_date &&
+            $last_donation_date <= date('Y-m-d');
+    }
+
+    if (!hash_equals(
+        $_SESSION['profile_token'],
+        $_POST['csrf_token'] ?? ''
+    )) {
+
+        $error = "Invalid request. Please try again.";
+
+    } elseif (
+        $name === '' ||
+        $phone === '' ||
+        $location === ''
+    ) {
+
+        $error = "Please fill in all required fields.";
+
+    } elseif (
+        strlen($name) > 100 ||
+        strlen($location) > 150
+    ) {
+
+        $error = "One or more fields are too long.";
+
+    } elseif (!preg_match(
+        '/^[0-9+() -]{7,20}$/',
+        $phone
+    )) {
+
+        $error = "Please enter a valid phone number.";
+
+    } elseif (!in_array(
+        $blood_group,
+        $bloodGroups,
+        true
+    )) {
+
+        $error = "Please select a valid blood group.";
+
+    } elseif (!$validDate) {
+
+        $error = "Please enter a valid donation date.";
+
+    } else {
+
+        if ($last_donation_date === '') {
+            $last_donation_date = null;
+        }
+
+        try {
+
+            $stmt = $conn->prepare(
+                "UPDATE users SET
+                 name = ?,
+                 phone = ?,
+                 blood_group = ?,
+                 location = ?,
+                 last_donation_date = ?,
+                 is_donor = ?,
+                 availability = ?
+                 WHERE id = ?"
+            );
+
+            $stmt->execute([
+                $name,
+                $phone,
+                $blood_group,
+                $location,
+                $last_donation_date,
+                $is_donor,
+                $availability,
+                $_SESSION['user_id']
+            ]);
+
+            $_SESSION['user_name'] = $name;
+
+            $_SESSION['profile_success'] =
+                "Profile updated successfully!";
+
+            header("Location: edit-profile.php");
+            exit;
+
+        } catch (PDOException $e) {
+
+            error_log($e->getMessage());
+
+            $error = "Profile update failed. Please try again.";
+
+        }
+
+    }
+
+}
+
 include __DIR__ . '/includes/header.php';
 
 ?>
