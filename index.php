@@ -100,6 +100,24 @@ include __DIR__ . '/includes/header.php';
 
 </section>
 
+<!-- Call to Action Section -->
+
+<section class="cta-section">
+
+    <h2>Become Someone's Hero Today</h2>
+
+    <p>
+        Your decision to donate blood can make
+        a meaningful difference in someone's life.
+        Join the BloodConnect community.
+    </p>
+
+    <a href="register.php" class="btn-white">
+        Register Now
+    </a>
+
+</section>
+
 </main>
 
 <?php
