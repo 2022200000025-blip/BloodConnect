@@ -12,7 +12,7 @@ require_once __DIR__ . '/config/database.php';
 
 $stmt = $conn->prepare(
     "SELECT name, email, phone, blood_group,
-     location, is_donor, availability,
+    location, is_donor, availability, share_phone,
      last_donation_date
      FROM users WHERE id = ?"
 );
@@ -60,7 +60,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $availability = (
         $is_donor && isset($_POST['availability'])
     ) ? 1 : 0;
-
+$share_phone = (
+    (int)$is_donor === 1 &&
+    ($_POST['share_phone'] ?? '') === '1'
+) ? 1 : 0;
     $validDate = true;
 
     if ($last_donation_date !== '') {
@@ -132,7 +135,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                  location = ?,
                  last_donation_date = ?,
                  is_donor = ?,
-                 availability = ?
+                 availability = ?,
+share_phone = ?
                  WHERE id = ?"
             );
 
@@ -144,6 +148,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $last_donation_date,
                 $is_donor,
                 $availability,
+                $share_phone,
                 $_SESSION['user_id']
             ]);
 
@@ -292,6 +297,26 @@ include __DIR__ . '/includes/header.php';
                         I am willing to be contacted for donation.
                     </label>
                 </div>
+
+<div class="checkbox-group">
+
+    <input type="checkbox"
+           id="share_phone"
+           name="share_phone"
+           value="1"
+           <?php echo !empty($user['share_phone'])
+               ? 'checked' : ''; ?>>
+
+    <label for="share_phone">
+        Allow registered users to view my phone number.
+    </label>
+
+</div>
+
+<p class="auth-subtitle">
+    Your phone number will remain private unless
+    you enable this option.
+</p>
 
                 <p class="auth-subtitle">
                     Donation eligibility must be confirmed

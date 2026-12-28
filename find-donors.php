@@ -16,9 +16,14 @@ $location = trim($_GET['location'] ?? '');
 if (!in_array($blood_group, $bloodGroups, true)) {
     $blood_group = '';
 }
+$sql = "SELECT id, name, blood_group, location,
+        availability, share_phone,
+        CASE
+            WHEN phone IS NOT NULL
+            AND TRIM(phone) <> ''
+            THEN 1 ELSE 0
+        END AS has_phone
 
-$sql = "SELECT name, blood_group, location,
-        availability
         FROM users
         WHERE is_donor = 1
         AND availability = 1";
@@ -188,7 +193,35 @@ include __DIR__ . '/includes/header.php';
                     <span class="status-available">
                         Available for contact
                     </span>
+<div class="donor-contact-action">
 
+    <?php if (!empty($donor['share_phone'])
+              && !empty($donor['has_phone'])): ?>
+
+        <?php if (!empty($_SESSION['user_id'])): ?>
+
+            <a href="contact-donor.php?id=<?php echo (int)$donor['id']; ?>"
+               class="btn-primary">
+                Contact Donor
+            </a>
+
+        <?php else: ?>
+
+            <a href="login.php" class="btn-primary">
+                Login to Contact
+            </a>
+
+        <?php endif; ?>
+
+    <?php else: ?>
+
+        <p class="contact-private">
+            Contact information is private.
+        </p>
+
+    <?php endif; ?>
+
+</div>
                 </div>
 
             <?php endforeach; ?>
