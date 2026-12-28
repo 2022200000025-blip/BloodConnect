@@ -36,8 +36,7 @@
 
             <a href="login.php">Login</a>
 
-            <a href="blood-requests.php">Blood Requests</a>
-
+<a href="blood-requests.php">Blood Requests</a>
         </div>
 
     </div>
