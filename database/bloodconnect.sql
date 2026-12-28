@@ -18,8 +18,10 @@ CREATE TABLE IF NOT EXISTS users (
     location VARCHAR(150),
     is_donor BOOLEAN DEFAULT FALSE,
     availability BOOLEAN DEFAULT FALSE,
-    role ENUM('user', 'admin') DEFAULT 'user',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+share_phone TINYINT(1) NOT NULL DEFAULT 0,
+role ENUM('user', 'admin') DEFAULT 'user',
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+last_donation_date DATE DEFAULT NULL
 );
 
 CREATE TABLE IF NOT EXISTS blood_requests (
